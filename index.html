@@ -573,11 +573,81 @@
         class TindigPH {
             constructor() {
                 this.userId = this.getUserId();
+                this.initializeSharedStorage();
                 this.init();
                 this.loadPlacards();
                 this.updateStats();
             }
 
+            initializeSharedStorage() {
+                // Initialize with some sample placards from different users if storage is empty
+                const existingPlacards = localStorage.getItem('tindigph_placards');
+                if (!existingPlacards) {
+                    const samplePlacards = [
+                        {
+                            id: Date.now() - 300000,
+                            userId: 'user_sample_1',
+                            message: 'Transparency sa Gobyerno! Karapatan ng Bayan!',
+                            timestamp: new Date(Date.now() - 300000).toLocaleString('en-PH', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            })
+                        },
+                        {
+                            id: Date.now() - 240000,
+                            userId: 'user_sample_2',
+                            message: 'Stop Corruption Now! Accountability for All!',
+                            timestamp: new Date(Date.now() - 240000).toLocaleString('en-PH', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            })
+                        },
+                        {
+                            id: Date.now() - 180000,
+                            userId: 'user_sample_3',
+                            message: 'Defend Press Freedom! Protect Our Democracy!',
+                            timestamp: new Date(Date.now() - 180000).toLocaleString('en-PH', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            })
+                        },
+                        {
+                            id: Date.now() - 120000,
+                            userId: 'user_sample_4',
+                            message: 'Justice for the Filipino People! End Impunity!',
+                            timestamp: new Date(Date.now() - 120000).toLocaleString('en-PH', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            })
+                        },
+                        {
+                            id: Date.now() - 60000,
+                            userId: 'user_sample_5',
+                            message: 'Ipaglaban ang Karapatan ng Manggagawa!',
+                            timestamp: new Date(Date.now() - 60000).toLocaleString('en-PH', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            })
+                        }
+                    ];
+                    localStorage.setItem('tindigph_placards', JSON.stringify(samplePlacards));
+                }
+            }
             getUserId() {
                 let userId = localStorage.getItem('tindigph_user_id');
                 if (!userId) {
