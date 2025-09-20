@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TindigPH - Digital Protest Wall</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇵🇭</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ph-blue: #0033A0;
+            --ph-red: #CE1126;
+            --ph-yellow: #FFD700;
+            --ph-white: #FFFFFF;
+            --dark-gray: #2c3e50;
+            --light-gray: #ecf0f1;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, 
+                var(--ph-blue) 0%, 
+                var(--ph-blue) 25%, 
+                var(--ph-white) 25%, 
+                var(--ph-white) 50%, 
+                var(--ph-red) 50%, 
+                var(--ph-red) 75%, 
+                var(--ph-yellow) 75%, 
+                var(--ph-yellow) 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            color: var(--ph-white);
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        .slogans {
+            margin: 2rem 0;
+        }
+
+        .slogan {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 600;
+            color: var(--ph-white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            margin: 1rem 0;
+            opacity: 0;
+            animation: slideInUp 0.8s ease forwards;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        .slogan:nth-child(1) { animation-delay: 0.2s; }
+        .slogan:nth-child(2) { animation-delay: 0.4s; }
+        .slogan:nth-child(3) { animation-delay: 0.6s; }
+        .slogan:nth-child(4) { animation-delay: 0.8s; }
+        .slogan:nth-child(5) { animation-delay: 1s; }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--ph-white);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--ph-white) 100%);
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--ph-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Protest Form */
+        .protest-form {
+            background: var(--ph-white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            margin-bottom: 4rem;
+            border: 3px solid var(--ph-yellow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .protest-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--ph-blue), var(--ph-red), var(--ph-yellow));
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--ph-blue);
+            margin-bottom: 1rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .message-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 1.5rem;
+            border: 3px solid var(--ph-blue);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: var(--ph-white);
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--ph-red);
+            box-shadow: 0 0 20px rgba(206, 17, 38, 0.3);
+            transform: scale(1.02);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--ph-red), var(--ph-blue));
+            color: var(--ph-white);
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--ph-yellow);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+            z-index: 0;
+        }
+
+        .submit-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            color: var(--ph-blue);
+        }
+
+        .submit-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Protest Wall */
+        .protest-wall {
+            margin-top: 4rem;
+        }
+
+        .placards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .placard {
+            background: var(--ph-white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px var(--shadow);
+            border: 3px solid var(--ph-yellow);
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: placardFloat 0.8s ease forwards, gentleFloat 6s ease-in-out infinite;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .placard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--ph-blue), var(--ph-red));
+        }
+
+        .placard:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .placard:nth-child(odd) {
+            border-color: var(--ph-blue);
+        }
+
+        .placard:nth-child(even) {
+            border-color: var(--ph-red);
+        }
+
+        .placard-message {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .placard-timestamp {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-align: right;
+            font-style: italic;
+        }
+
+        .placard-actions {
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        .delete-btn {
+            background: var(--ph-red);
+            color: var(--ph-white);
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .delete-btn:hover {
+            opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(206, 17, 38, 0.3);
+        }
+
+        .empty-wall {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #95a5a6;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes placardFloat {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.8);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .slogan {
+                font-size: 1rem;
+                padding: 0.6rem 1rem;
+                margin: 0.3rem;
+            }
+
+            .protest-form {
+                padding: 2rem;
+                margin: 0 1rem 3rem;
+            }
+
+            .placards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .submit-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 2rem 1rem;
+            }
+
+            .protest-form {
+                padding: 1.5rem;
+            }
+
+            .message-input {
+                padding: 1rem;
+            }
+        }
+
+        /* Stats Counter */
+        .stats {
+            background: var(--ph-blue);
+            color: var(--ph-white);
+            text-align: center;
+            padding: 2rem;
+            margin: 4rem 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .stats-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--ph-white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 1rem;
+            border-top: 3px solid var(--ph-yellow);
+        }
+
+        .footer-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .footer-heart {
+            color: var(--ph-red);
+            font-size: 1.2em;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .footer-highlight {
+            color: var(--ph-yellow);
+            font-weight: 600;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>TindigPH</h1>
+            <div class="slogans">
+                <div class="slogan">Tama Na!</div>
+                <div class="slogan">Enough is Enough!</div>
+                <div class="slogan">Itama na ang Mali!</div>
+                <div class="slogan">Nasa Sambayanan ang Kapangyarihan!</div>
+                <div class="slogan">Itigil na ang Korapsyon!</div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToContent()">↓</div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <h2 class="section-title">Raise Your Voice</h2>
+            
+            <!-- Protest Form -->
+            <form class="protest-form" id="protestForm">
+                <div class="form-group">
+                    <label class="form-label" for="protestMessage">Your Message of Protest:</label>
+                    <textarea 
+                        class="message-input" 
+                        id="protestMessage" 
+                        placeholder="Express your stand... What change do you want to see? What injustice needs to end?"
+                        required
+                    ></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>🚩 Raise Your Placard</span>
+                </button>
+            </form>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stats-number" id="statsNumber">0</div>
+                <div class="stats-label">Voices Raised</div>
+            </div>
+
+            <!-- Protest Wall -->
+            <section class="protest-wall">
+                <h2 class="section-title">Digital Protest Wall</h2>
+                <div class="placards-grid" id="placardsGrid">
+                    <div class="empty-wall">
+                        Be the first to raise your voice. Your message will appear here for everyone to see.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-text">
+            Made with <span class="footer-heart">❤️</span> by <span class="footer-highlight">Steven Macapañas</span> for the People of the Philippines – <span class="footer-highlight">TindigPH 2025</span>
+        </div>
+    </footer>
+
+    <script>
+        class TindigPH {
+            constructor() {
+                this.userId = this.getUserId();
+                this.init();
+                this.loadPlacards();
+                this.updateStats();
+            }
+
+            getUserId() {
+                let userId = localStorage.getItem('tindigph_user_id');
+                if (!userId) {
+                    userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                    localStorage.setItem('tindigph_user_id', userId);
+                }
+                return userId;
+            }
+
+            init() {
+                const form = document.getElementById('protestForm');
+                form.addEventListener('submit', (e) => this.handleSubmit(e));
+            }
+
+            handleSubmit(e) {
+                e.preventDefault();
+                const messageInput = document.getElementById('protestMessage');
+                const message = messageInput.value.trim();
+
+                if (message) {
+                    this.addPlacard(message);
+                    messageInput.value = '';
+                    messageInput.focus();
+                }
+            }
+
+            addPlacard(message) {
+                const placard = {
+                    id: Date.now(),
+                    userId: this.userId,
+                    message: message,
+                    timestamp: new Date().toLocaleString('en-PH', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })
+                };
+
+                // Save to localStorage
+                let placards = this.getPlacards();
+                placards.unshift(placard); // Add to beginning
+                localStorage.setItem('tindigph_placards', JSON.stringify(placards));
+
+                // Add to DOM with animation
+                this.renderPlacard(placard, true);
+                this.updateStats();
+
+                // Remove empty wall message if it exists
+                const emptyWall = document.querySelector('.empty-wall');
+                if (emptyWall) {
+                    emptyWall.remove();
+                }
+            }
+
+            renderPlacard(placard, isNew = false) {
+                const placardElement = document.createElement('div');
+                placardElement.className = 'placard';
+                placardElement.dataset.placardId = placard.id;
+                
+                const deleteButton = placard.userId === this.userId ? 
+                    `<div class="placard-actions">
+                        <button class="delete-btn" onclick="tindigApp.deletePlacard(${placard.id})">🗑️ Delete</button>
+                    </div>` : '';
+                
+                placardElement.innerHTML = `
+                    <div class="placard-message">${this.escapeHtml(placard.message)}</div>
+                    <div class="placard-timestamp">${placard.timestamp}</div>
+                    ${deleteButton}
+                `;
+
+                if (isNew) {
+                    placardElement.style.animationDelay = '0s';
+                }
+
+                const grid = document.getElementById('placardsGrid');
+                grid.insertBefore(placardElement, grid.firstChild);
+
+                // Add staggered animation delay for existing placards
+                const placardElements = grid.querySelectorAll('.placard');
+                placardElements.forEach((el, index) => {
+                    if (index > 0) { // Skip the new one
+                        el.style.animationDelay = `${index * 0.1}s`;
+                    }
+                });
+            }
+
+            deletePlacard(placardId) {
+                if (confirm('Are you sure you want to delete this placard?')) {
+                    // Remove from localStorage
+                    let placards = this.getPlacards();
+                    const placardToDelete = placards.find(p => p.id === placardId);
+                    
+                    // Check if user owns this placard
+                    if (placardToDelete && placardToDelete.userId === this.userId) {
+                        placards = placards.filter(p => p.id !== placardId);
+                        localStorage.setItem('tindigph_placards', JSON.stringify(placards));
+                        
+                        // Remove from DOM with animation
+                        const placardElement = document.querySelector(`[data-placard-id="${placardId}"]`);
+                        if (placardElement) {
+                            placardElement.style.animation = 'fadeOut 0.5s ease forwards';
+                            setTimeout(() => {
+                                placardElement.remove();
+                                this.updateStats();
+                                
+                                // Show empty wall message if no placards left
+                                const grid = document.getElementById('placardsGrid');
+                                if (grid.children.length === 0) {
+                                    grid.innerHTML = '<div class="empty-wall">Be the first to raise your voice. Your message will appear here for everyone to see.</div>';
+                                }
+                            }, 500);
+                        }
+                    } else {
+                        alert('You can only delete your own placards.');
+                    }
+                }
+            }
+
+            loadPlacards() {
+                const placards = this.getPlacards();
+                const grid = document.getElementById('placardsGrid');
+                
+                if (placards.length > 0) {
+                    // Clear empty wall message
+                    grid.innerHTML = '';
+                    
+                    placards.forEach((placard, index) => {
+                        setTimeout(() => {
+                            this.renderPlacard(placard);
+                        }, index * 100); // Staggered loading
+                    });
+                }
+            }
+
+            getPlacards() {
+                const stored = localStorage.getItem('tindigph_placards');
+                return stored ? JSON.parse(stored) : [];
+            }
+
+            updateStats() {
+                const count = this.getPlacards().length;
+                const statsNumber = document.getElementById('statsNumber');
+                this.animateNumber(statsNumber, count);
+            }
+
+            animateNumber(element, targetNumber) {
+                const currentNumber = parseInt(element.textContent) || 0;
+                if (currentNumber === targetNumber) return; // Skip if already correct
+                
+                const duration = 1000;
+                const difference = Math.abs(targetNumber - currentNumber);
+                const stepTime = difference > 0 ? Math.floor(duration / difference) : 0;
+                
+                let current = currentNumber;
+                const increment = targetNumber > currentNumber ? 1 : -1;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    element.textContent = current;
+                    
+                    if (current === targetNumber) {
+                        clearInterval(timer);
+                    }
+                }, Math.max(stepTime, 10)); // Minimum 10ms between updates
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+
+        // Smooth scroll function
+        function scrollToContent() {
+            document.querySelector('.main-content').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.tindigApp = new TindigPH();
+        });
+
+        // Add some interactive features
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add keyboard shortcut (Ctrl/Cmd + Enter to submit)
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    const form = document.getElementById('protestForm');
+                    form.dispatchEvent(new Event('submit'));
+                }
+            });
+
+            // Add focus effect to textarea
+            const messageInput = document.getElementById('protestMessage');
+            messageInput.addEventListener('focus', () => {
+                messageInput.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            messageInput.addEventListener('blur', () => {
+                messageInput.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
